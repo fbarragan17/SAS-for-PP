@@ -1,0 +1,100 @@
+                                                   The Jenner System             04:48 Thursday, December 10, 2026     1
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   FINAL.LOANAPP   
+                                      Response Variable          loanapproved    
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                    Response Profile              
+                                        Probability modeled is loanapproved='0'   
+
+                                      Ordered Value  loanapproved  Total Frequency
+                                      -------------  ------------  ---------------
+                                                  1  0                          22
+                                                  2  1                          38
+
+                                                Class Level Information                  
+
+                                                              Design Variables
+                               Class     Value                                           
+                               --------  --------  --------  --------  --------  --------
+                               loanpurp  1                1         0                    
+                                         2                0         1                    
+                                         3                0         0                    
+                               mortapp   1                1         0         0         0
+                                         2                0         1         0         0
+                                         3                0         0         1         0
+                                         4                0         0         0         1
+                                         5                0         0         0         0
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                80.859                    92.329
+                                  SC                 82.953                   111.178
+                                  -2 Log L           78.859                    74.329
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      4.5301         8      0.8064
+                                   Score                 4.3505         8      0.8242
+                                   Wald                  4.0456         8      0.8530
+
+                                               Type 3 Analysis of Effects            
+
+                                   Effect             DF  Wald Chi-Square  Pr > ChiSq
+                                   -----------  --------  ---------------  ----------
+                                   loanpurp            2           1.9739      0.3727
+                                   mortapp             4           0.3222      0.9883
+                                   creditscore         1           2.0474      0.1525
+                                   price               1           0.0252      0.8739
+
+                                        Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter                    DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                 -----------  --------  --------  --------  --------------  ---------------  ----------
+                 Intercept                     1    4.2803          3.4531           1.5365      0.2151
+                 loanpurp     1                1    0.2645          0.6576           0.1618      0.6875
+                 loanpurp     2                1   -0.7044          0.7048           0.9986      0.3176
+                 mortapp      1                1   -0.0426          0.8941           0.0023      0.9620
+                 mortapp      2                1    0.2719          0.8801           0.0955      0.7573
+                 mortapp      3                1   -0.0379          0.8973           0.0018      0.9663
+                 mortapp      4                1    0.3112          0.8728           0.1272      0.7214
+                 creditscore                   1  -0.00705         0.00493           2.0474      0.1525
+                 price                         1  -1.01E-6        6.379E-6           0.0252      0.8739
+
+                                                 Odds Ratio Estimates                    
+
+                                                               95% Wald Confidence Limits
+                              Effect           Point Estimate                            
+                              ---------------  --------------  ------------  ------------
+                              loanpurp 1 vs 3           1.303         0.359         4.728
+                              loanpurp 2 vs 3           0.494         0.124         1.968
+                              mortapp 1 vs 5            0.958         0.166         5.527
+                              mortapp 2 vs 5            1.313         0.234         7.366
+                              mortapp 3 vs 5            0.963         0.166         5.589
+                              mortapp 4 vs 5            1.365         0.247         7.553
+                              creditscore               0.993         0.983         1.003
+                              price                     1.000         1.000         1.000
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      68.2  Somers' D     0.364
+                             Percent Discordant      31.8  Gamma         0.364
+                             Percent Tied             0.0  Tau-a         0.172
+                             Pairs                    836  c             0.682
+

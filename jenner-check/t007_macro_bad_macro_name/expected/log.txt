@@ -1,0 +1,108 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname Final "."; /* stand-in for the author's course library */
+NOTE: Library FINAL assigned path=..
+3
+4          data Final.cars;
+5            length origin drivetrain $8;
+6            do i=1 to 60;
+7              origin = scan("Asia Europe USA", mod(i,3)+1, " ");
+8              drivetrain = scan("Front Rear All", mod(i*5,3)+1, " ");
+9              weight = 2500 + mod(i*131,2500);
+10             enginesize = 1.5 + mod(i*7,40)/10;
+11             horsepower = 100 + mod(i*23,300);
+12             length = 160 + mod(i*3,40);
+13             msrp = 15000 + horsepower*90 + mod(i*977,9000);
+14             mpg_city = 14 + mod(i*5,20) - enginesize/2;
+15             mpg_highway = 20 + mod(i*7,18) - enginesize/3;
+16             output;
+17           end;
+18           drop i;
+19         run;
+
+NOTE: The data set FINAL.CARS has 60 observations and 9 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         data cars01;
+21         	set Final.cars;
+22         /*Section 1*/
+23         		if msrp >=40000 then highprice_car = 1;
+24         		else if msrp >= 0 then highprice_car = 0;
+25
+26         		if mpg_highway >32 then efficient_mileage_car = 1;
+27         		else if mpg_highway <= 32 then efficient_mileage_car = 0;
+28         run;
+
+NOTE: There were 60 observations read from the data set FINAL.CARS.
+NOTE: The data set WORK.CARS01 has 60 observations and 11 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30         /*Section 2*/
+31         %let carvars = msrp highprice_car mpg_city mpg_highway efficient_mileage_car;
+32
+33         %macro bad_macro_name;
+34         /*Section 3*/
+35         %do x=1 %to 5;
+36         	%let var=%scan(&carvars, &x, " ");
+37         /*End Section 3*/
+38
+39         /*Section 4*/
+40         	%if &x = 2 | &x =5 %then %do;
+41         		proc logistic data=cars01;
+42         			title "bad title 2";
+43         			title2 "Model &x: ";
+44         			class origin drivetrain;
+45         			model &var (event='1') =weight enginesize horsepower length origin drivetrain;
+46         		run;
+47         		quit;
+48         	%end;
+49         /*End Section 4*/
+50
+51         /*Section 5*/
+52         	%else %do;
+53         		proc glm data=cars01;
+54         			title "bad title 1";
+55         			title2 "Model &x: ";
+56         			class origin drivetrain;
+57         			model &var = weight enginesize horsepower length origin drivetrain/solution;
+58         		run;
+59         		quit;
+60         	%end;
+61         /*End Section 5*/
+62         %end;
+63         %mend;
+64
+65         /*Section 6*/
+66         %bad_macro_name;
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE GLM used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

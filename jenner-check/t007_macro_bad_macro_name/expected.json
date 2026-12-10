@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-10T04:49:01.868293Z",
+  "_captured_run_id": "r_b09aefed9f2149309dcc3b7e367f8251",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.CARS01 has 60 observations and 11 variables.",
+    "PROCEDURE GLM used",
+    "PROCEDURE LOGISTIC used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

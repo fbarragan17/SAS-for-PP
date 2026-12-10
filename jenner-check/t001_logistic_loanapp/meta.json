@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_logistic_loanapp",
+  "source_file": "Final_Parts_1and2.sas",
+  "source_blob_sha": "61fbbc33a46192e8ebf92ea442dbeb1b6996e567",
+  "source_commit": "a8437e0bf938c81b5b7c356b8a371b6e86cf499e",
+  "notes": "PROC LOGISTIC loan approval model (lines 23-26); mock Final.loanapp rows"
+}

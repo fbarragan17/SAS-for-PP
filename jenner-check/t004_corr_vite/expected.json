@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-10T04:49:01.867908Z",
+  "_captured_run_id": "r_1a6879e5bdf34f3c85c88ae104c3d08e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "PROCEDURE CORR used",
+    "The data set FINAL.VITE has 50 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
