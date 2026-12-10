@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-10T04:49:01.868054Z",
+  "_captured_run_id": "r_c0720bb4d17b41c09b31ba1c18715ad9",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "The data set WORK.DATASET_N has 6 observations and 6 variables.",
+    "PROCEDURE TRANSPOSE used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

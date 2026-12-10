@@ -1,0 +1,33 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname Final "."; /* stand-in for the author's course library */
+NOTE: Library FINAL assigned path=..
+3
+4          /* mock rows with the columns the script reads */
+5          data Final.loanapp;
+6            do i=1 to 60;
+7              loanpurp = mod(i,3)+1;
+8              mortapp = mod(i*7,5)+1;
+9              creditscore = 560 + mod(i*37,200);
+10             price = 90000 + mod(i*7919,150000);
+11             loanapproved = (mod(i*i+i,7) < 4 or (creditscore>700 and mod(i,2)=0));
+12             output;
+13           end;
+14           drop i;
+15         run;
+
+NOTE: The data set FINAL.LOANAPP has 60 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16         proc logistic data=Final.loanapp;
+17         	class loanpurp mortapp /param=reference;
+18         	model loanapproved = loanpurp mortapp creditscore price;
+19         run;
+NOTE: PROCEDURE LOGISTIC used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-10T04:49:01.867577Z",
+  "_captured_run_id": "r_5b4cba78b9ba45c6910f1b564a8a973c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "PROCEDURE TTEST used",
+    "The data set FINAL.STUDY_GPA has 40 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

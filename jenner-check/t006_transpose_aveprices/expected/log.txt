@@ -1,0 +1,47 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname Final "."; /* stand-in for the author's course library */
+NOTE: Library FINAL assigned path=..
+3
+4          data Final.aveprices;
+5            length commodity $8;
+6            do year=2019 to 2020;
+7              do month=1 to 3;
+8                do c=1 to 3;
+9                  commodity = scan("Corn Wheat Rice", c, " ");
+10                 price = round(2 + c + month/10 + (year-2019)/5, 0.01);
+11                 output;
+12               end;
+13             end;
+14           end;
+15           drop c;
+16         run;
+
+NOTE: The data set FINAL.AVEPRICES has 18 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+17         proc sort data=Final.aveprices out=aveprices nodupkey;
+18         	by year month commodity;
+19         run;
+NOTE: There were 18 observations read from the data set FINAL.AVEPRICES.
+NOTE: 0 observations with duplicate key values were deleted.
+NOTE: The data set WORK.AVEPRICES has 18 observations and 4 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+20         proc transpose data=aveprices out=dataset_n;
+21         	by year month;
+22         	id commodity;
+23         	var price;
+24         run;
+NOTE: The data set WORK.DATASET_N has 6 observations and 6 variables.
+NOTE: PROCEDURE TRANSPOSE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

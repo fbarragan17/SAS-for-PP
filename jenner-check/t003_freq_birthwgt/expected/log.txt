@@ -1,0 +1,30 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname Final "."; /* stand-in for the author's course library */
+NOTE: Library FINAL assigned path=..
+3
+4          data Final.birthwgt;
+5            do i=1 to 80;
+6              Drinking = mod(i,3)=0;
+7              AgeGroup = mod(i,4)+1;
+8              lowbirthwgt = (mod(i*i,11) < 2 + Drinking);
+9              output;
+10           end;
+11           drop i;
+12         run;
+
+NOTE: The data set FINAL.BIRTHWGT has 80 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+13         proc freq data=Final.birthwgt;
+14         	table Drinking * lowbirthwgt;
+15         	table AgeGroup * lowbirthwgt;
+16         run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

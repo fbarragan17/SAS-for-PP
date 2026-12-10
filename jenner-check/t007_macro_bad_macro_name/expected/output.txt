@@ -1,0 +1,398 @@
+                                                      bad title 1                04:48 Thursday, December 10, 2026     1
+                                                       Model 1: 
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                         Class         Levels  Values         
+                                         ----------  --------  ---------------
+                                         origin             3  Asia Europe USA
+                                         drivetrain         3  All Front Rear 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   The GLM Procedure
+                                                Dependent Variable: msrp                       
+
+                                                        Sum of                                 
+                         Source                 DF     Squares  Mean Square   F Value    Pr > F
+                         ---------------  --------  ----------  -----------  --------  --------
+                         Model                   6  3372843864    562140644     81.46    <.0001
+                         Error                  53   365730091      6900568                    
+                         Corrected Total        59  3738573955                                 
+
+                                        R-Square  Coeff Var  Root MSE  msrp Mean
+                                        --------  ---------  --------  ---------
+                                        0.902174   6.242098  2626.893   42083.50
+
+                           Source            DF   Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  ----------  -----------  --------  --------
+                           weight             1    36631925     36631925      5.31    0.0252
+                           enginesize         1      192615       192615      0.03    0.8679
+                           horsepower         1  3317554065   3317554065    480.77    <.0001
+                           length             1     2534981      2534981      0.37    0.5470
+                           origin             2    15930278      7965139      1.15    0.3231
+                           drivetrain         0           0            .         .         .
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           weight             1    6439868.8    6439868.8      0.93    0.3384
+                           enginesize         1    1840138.8    1840138.8      0.27    0.6077
+                           horsepower         1  512581575.0  512581575.0     74.28    <.0001
+                           length             1    3787679.1    3787679.1      0.55    0.4620
+                           origin             0          0.0            .         .         .
+                           drivetrain         0          0.0            .         .         .
+
+                                                                Standard                    
+                            Parameter              Estimate        Error   t Value  Pr > |t|
+                            ----------------  -------------  -----------  --------  --------
+                            Intercept         10703.76481 B  10730.50489      1.00    0.3231
+                            weight                0.45705        0.47312      0.97    0.3384
+                            enginesize         -158.23184      306.41569     -0.52    0.6077
+                            horsepower           81.31453        9.43472      8.62    <.0001
+                            length               52.47751       70.83193      0.74    0.4620
+                            origin Asia        1112.04213 B    842.82938      1.32    0.1927
+                            origin Europe        23.19492 B    842.46951      0.03    0.9781
+                            origin USA            0.00000 B            .         .         .
+                            drivetrain All        0.00000 B            .         .         .
+                            drivetrain Front      0.00000 B            .         .         .
+                            drivetrain Rear       0.00000 B            .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                      bad title 2                04:48 Thursday, December 10, 2026     2
+                                                       Model 2: 
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information             
+
+                                      Data Set                   WORK.CARS01     
+                                      Response Variable          highprice_car   
+                                      Number of Response Levels  2               
+                                      Model                      binary logit    
+                                      Optimization Technique     Fisher's scoring
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   Response Profile               
+                                       Probability modeled is highprice_car='1'   
+
+                                     Ordered Value  highprice_car  Total Frequency
+                                     -------------  -------------  ---------------
+                                                 1  0                           26
+                                                 2  1                           34
+
+                                                Class Level Information         
+
+                                                               Design Variables
+                                        Class       Value                       
+                                        ----------  --------  --------  --------
+                                        origin      Asia             1         0
+                                                    Europe           0         1
+                                                    USA             -1        -1
+                                        drivetrain  All              1         0
+                                                    Front            0         1
+                                                    Rear            -1        -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                84.108                    29.522
+                                  SC                 86.202                    44.182
+                                  -2 Log L           82.108                    15.522
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio     66.5863         6      <.0001
+                                   Score                41.1213         6      <.0001
+                                   Wald                  7.4605         6      0.2803
+
+                                              Type 3 Analysis of Effects            
+
+                                   Effect            DF  Wald Chi-Square  Pr > ChiSq
+                                   ----------  --------  ---------------  ----------
+                                   weight             1           0.4514      0.5016
+                                   enginesize         1           0.8557      0.3549
+                                   horsepower         1           1.7743      0.1829
+                                   length             1           0.3019      0.5827
+                                   origin             2           3.1756      0.2044
+                                   drivetrain         0           0.0000           .
+
+                                       Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter                   DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                 ----------  --------  --------  --------  --------------  ---------------  ----------
+                 Intercept                    1   30.3632         92.6921           0.1073      0.7432
+                 weight                       1  6.421E-4        9.556E-4           0.4514      0.5016
+                 enginesize                   1   -0.6281          0.6790           0.8557      0.3549
+                 horsepower                   1    0.1440          0.1081           1.7743      0.1829
+                 length                       1   -0.3638          0.6621           0.3019      0.5827
+                 origin      Asia             1    1.4553          1.0387           1.9631      0.1612
+                 origin      Europe           1   -2.1724          1.3170           2.7209      0.0990
+                 drivetrain  All              0         0               .                .           .
+                 drivetrain  Front            0         0               .                .           .
+
+                                                  Odds Ratio Estimates                        
+
+                                                                    95% Wald Confidence Limits
+                          Effect                    Point Estimate                            
+                          ------------------------  --------------  ------------  ------------
+                          weight                             1.001         0.999         1.003
+                          enginesize                         0.534         0.141         2.019
+                          horsepower                         1.155         0.934         1.427
+                          length                             0.695         0.190         2.544
+                          origin Asia vs USA                 2.092         0.058        75.494
+                          origin Europe vs USA               0.056        <0.001         5.097
+                          drivetrain All vs Rear             1.000         1.000         1.000
+                          drivetrain Front vs Rear           1.000         1.000         1.000
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      98.8  Somers' D     0.975
+                             Percent Discordant       1.2  Gamma         0.975
+                             Percent Tied             0.0  Tau-a         0.487
+                             Pairs                    884  c             0.988
+
+
+                                                      bad title 1                04:48 Thursday, December 10, 2026     3
+                                                       Model 3: 
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                         Class         Levels  Values         
+                                         ----------  --------  ---------------
+                                         origin             3  Asia Europe USA
+                                         drivetrain         3  All Front Rear 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   The GLM Procedure
+                                             Dependent Variable: mpg_city                      
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   6    29.973255     4.995543      0.14    0.9899
+                        Error                  53  1867.014245    35.226684                    
+                        Corrected Total        59  1896.987500                                 
+
+                                      R-Square  Coeff Var  Root MSE  mpg_city Mean
+                                      --------  ---------  --------  -------------
+                                      0.015800   30.01369  5.935207       19.77500
+
+                           Source            DF    Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           weight             1   0.14633732   0.14633732      0.00    0.9489
+                           enginesize         1  22.20513279  22.20513279      0.63    0.4308
+                           horsepower         1   0.13325315   0.13325315      0.00    0.9512
+                           length             1   7.24910524   7.24910524      0.21    0.6519
+                           origin             2   0.23942653   0.11971326      0.00    0.9966
+                           drivetrain         0   0.00000000            .         .         .
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           weight             1   0.80232064   0.80232064      0.02    0.8806
+                           enginesize         1  24.99289369  24.99289369      0.71    0.4034
+                           horsepower         1   5.39265805   5.39265805      0.15    0.6972
+                           length             1   7.48765260   7.48765260      0.21    0.6467
+                           origin             0   0.00000000            .         .         .
+                           drivetrain         0   0.00000000            .         .         .
+
+                                                                Standard                    
+                            Parameter              Estimate        Error   t Value  Pr > |t|
+                            ----------------  -------------  -----------  --------  --------
+                            Intercept         32.37084079 B  24.24452197      1.34    0.1875
+                            weight             0.00016132     0.00106896      0.15    0.8806
+                            enginesize        -0.58314540     0.69231616     -0.84    0.4034
+                            horsepower         0.00834042     0.02131683      0.39    0.6972
+                            length            -0.07378354     0.16003779     -0.46    0.6467
+                            origin Asia       -0.13316034 B   1.90429021     -0.07    0.9445
+                            origin Europe     -0.13951310 B   1.90347712     -0.07    0.9418
+                            origin USA         0.00000000 B            .         .         .
+                            drivetrain All     0.00000000 B            .         .         .
+                            drivetrain Front   0.00000000 B            .         .         .
+                            drivetrain Rear    0.00000000 B            .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                      bad title 1                04:48 Thursday, December 10, 2026     4
+                                                       Model 4: 
+
+                                                   The GLM Procedure
+                                                Class Level Information       
+
+                                         Class         Levels  Values         
+                                         ----------  --------  ---------------
+                                         origin             3  Asia Europe USA
+                                         drivetrain         3  All Front Rear 
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   The GLM Procedure
+                                            Dependent Variable: mpg_highway                    
+
+                                                        Sum of                                 
+                        Source                 DF      Squares  Mean Square   F Value    Pr > F
+                        ---------------  --------  -----------  -----------  --------  --------
+                        Model                   6   170.068222    28.344704      1.05    0.4047
+                        Error                  53  1431.926223    27.017476                    
+                        Corrected Total        59  1601.994444                                 
+
+                                    R-Square  Coeff Var  Root MSE  mpg_highway Mean
+                                    --------  ---------  --------  ----------------
+                                    0.106160   18.93564  5.197834          27.45000
+
+                           Source            DF    Type I SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           weight             1  67.07238494  67.07238494      2.48    0.1211
+                           enginesize         1   0.73931603   0.73931603      0.03    0.8692
+                           horsepower         1  18.21440051  18.21440051      0.67    0.4153
+                           length             1   7.57754866   7.57754866      0.28    0.5986
+                           origin             2  76.46457148  38.23228574      1.42    0.2519
+                           drivetrain         0   0.00000000            .         .         .
+
+                           Source            DF  Type III SS  Mean Square   F Value    Pr > F
+                           ----------  --------  -----------  -----------  --------  --------
+                           weight             1  60.36709922  60.36709922      2.23    0.1409
+                           enginesize         1   0.10843443   0.10843443      0.00    0.9497
+                           horsepower         1   7.98563123   7.98563123      0.30    0.5890
+                           length             1   1.65171658   1.65171658      0.06    0.8057
+                           origin             0   0.00000000            .         .         .
+                           drivetrain         0   0.00000000            .         .         .
+
+                                                                Standard                    
+                            Parameter              Estimate        Error   t Value  Pr > |t|
+                            ----------------  -------------  -----------  --------  --------
+                            Intercept         30.60522050 B  21.23245102      1.44    0.1553
+                            weight            -0.00139935     0.00093616     -1.49    0.1409
+                            enginesize        -0.03841070     0.60630475     -0.06    0.9497
+                            horsepower        -0.01014942     0.01866848     -0.54    0.5890
+                            length             0.03465408     0.14015515      0.25    0.8057
+                            origin Asia       -2.80524668 B   1.66770657     -1.68    0.0984
+                            origin Europe     -1.47320382 B   1.66699450     -0.88    0.3808
+                            origin USA         0.00000000 B            .         .         .
+                            drivetrain All     0.00000000 B            .         .         .
+                            drivetrain Front   0.00000000 B            .         .         .
+                            drivetrain Rear    0.00000000 B            .         .         .
+
+ NOTE: The X'X matrix has been found to be singular, and a generalized inverse was used to solve the normal equations.
+       Terms whose estimates are followed by the letter 'B' are not uniquely estimable.
+
+
+                                                      bad title 2                04:48 Thursday, December 10, 2026     5
+                                                       Model 5: 
+
+                                                 The LOGISTIC Procedure
+                                                   Model Information                
+
+                                    Data Set                   WORK.CARS01          
+                                    Response Variable          efficient_mileage_car
+                                    Number of Response Levels  2                    
+                                    Model                      binary logit         
+                                    Optimization Technique     Fisher's scoring     
+
+                                         Number of Observations Read        60
+                                         Number of Observations Used        60
+
+                                                   Response Profile                   
+                                   Probability modeled is efficient_mileage_car='1'   
+
+                                 Ordered Value  efficient_mileage_car  Total Frequency
+                                 -------------  ---------------------  ---------------
+                                             1  0                                   45
+                                             2  1                                   15
+
+                                                Class Level Information         
+
+                                                               Design Variables
+                                        Class       Value                       
+                                        ----------  --------  --------  --------
+                                        origin      Asia             1         0
+                                                    Europe           0         1
+                                                    USA             -1        -1
+                                        drivetrain  All              1         0
+                                                    Front            0         1
+                                                    Rear            -1        -1
+
+                                               Model Convergence Status           
+
+                                     Convergence criterion (GCONV=1E-8) satisfied.
+
+                                                 Model Fit Statistics                
+
+                                  Criterion  Intercept Only  Intercept and Covariates
+                                  ---------  --------------  ------------------------
+                                  AIC                69.480                    75.711
+                                  SC                 71.575                    90.371
+                                  -2 Log L           67.480                    61.711
+
+                                         Testing Global Null Hypothesis: BETA=0      
+
+                                   Test              Chi-Square        DF  Pr > ChiSq
+                                   ----------------  ----------  --------  ----------
+                                   Likelihood Ratio      5.7692         6      0.4495
+                                   Score                 5.6412         6      0.4646
+                                   Wald                  5.0550         6      0.5368
+
+                                              Type 3 Analysis of Effects            
+
+                                   Effect            DF  Wald Chi-Square  Pr > ChiSq
+                                   ----------  --------  ---------------  ----------
+                                   weight             1           0.7157      0.3976
+                                   enginesize         1           0.7185      0.3966
+                                   horsepower         1           0.2174      0.6410
+                                   length             1           0.3059      0.5802
+                                   origin             2           4.0141      0.1344
+                                   drivetrain         0           0.0000           .
+
+                                       Analysis of Maximum Likelihood Estimates                       
+
+                 Parameter                   DF  Estimate  Standard Error  Wald Chi-Square  Pr > ChiSq
+                 ----------  --------  --------  --------  --------------  ---------------  ----------
+                 Intercept                    1   10.5610         19.7401           0.2862      0.5926
+                 weight                       1  -3.77E-4         4.46E-4           0.7157      0.3976
+                 enginesize                   1    0.2446          0.2885           0.7185      0.3966
+                 horsepower                   1   0.00835          0.0179           0.2174      0.6410
+                 length                       1   -0.0745          0.1348           0.3059      0.5802
+                 origin      Asia             1   -0.6269          0.4919           1.6243      0.2025
+                 origin      Europe           1   -0.2122          0.4608           0.2120      0.6452
+                 drivetrain  All              0         0               .                .           .
+                 drivetrain  Front            0         0               .                .           .
+
+                                                  Odds Ratio Estimates                        
+
+                                                                    95% Wald Confidence Limits
+                          Effect                    Point Estimate                            
+                          ------------------------  --------------  ------------  ------------
+                          weight                             1.000         0.999         1.000
+                          enginesize                         1.277         0.725         2.248
+                          horsepower                         1.008         0.974         1.044
+                          length                             0.928         0.713         1.209
+                          origin Asia vs USA                 0.231         0.049         1.096
+                          origin Europe vs USA               0.350         0.082         1.481
+                          drivetrain All vs Rear             1.000         1.000         1.000
+                          drivetrain Front vs Rear           1.000         1.000         1.000
+
+                             Association of Predicted Probabilities and Observed Responses
+
+                             Percent Concordant      68.0  Somers' D     0.360
+                             Percent Discordant      32.0  Gamma         0.360
+                             Percent Tied             0.0  Tau-a         0.137
+                             Pairs                    675  c             0.680
+

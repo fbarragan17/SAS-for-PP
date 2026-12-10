@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-10T04:49:01.867772Z",
+  "_captured_run_id": "r_e26aed3abe3e495aa45556bfaf8a48fa",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "PROCEDURE FREQ used",
+    "The data set FINAL.BIRTHWGT has 80 observations"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

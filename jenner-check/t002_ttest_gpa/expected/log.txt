@@ -1,0 +1,29 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2          libname Final "."; /* stand-in for the author's course library */
+NOTE: Library FINAL assigned path=..
+3
+4          data Final.study_gpa;
+5            do i=1 to 40;
+6              section = 1 + (i > 20);
+7              GPA = 2.2 + mod(i*13,15)/10 + (section=1)*0.3;
+8              output;
+9            end;
+10           drop i;
+11         run;
+
+NOTE: The data set FINAL.STUDY_GPA has 40 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+12         proc ttest data=Final.study_gpa;
+13         	class section;
+14         	var GPA;
+15         run;
+NOTE: PROCEDURE TTEST used (Total process time):
+      real time           0.31 seconds
+      cpu time            0.29 seconds
+      
+
